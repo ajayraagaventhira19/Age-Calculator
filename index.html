@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Caculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="box">
+            <h1>AGE CALCULATOR</h1>
+            <div class="print">
+                <h3>BORN YEAR : </h3>
+                <input type="date" id="year" placeholder="Enter Birth Year">
+            </div>
+            <button type="submit" onclick="generate()">Generate</button>
+            <div id="result">
+
+            </div>
+        </div>
+    </div>
+    <script>
+        function generate(){
+            let year = document.getElementById("year").value;
+            let by = Number(year.slice(0, 4));
+            let bm = Number(year.slice(5, 7));
+            let bd = Number(year.slice(8, 10));
+            const date = new Date();
+            let d = Number(date.getDate());
+            let m = Number(date.getMonth()) + 1;
+            let y = Number(date.getFullYear());
+            let age = y - by;
+            if (m < bm) {
+                age--;
+            }
+            let result = document.getElementById("result");
+            console.log(age);
+            result.innerHTML = `You are ${age} years old.`;
+        }
+    </script>
+</body>
+
+</html>
